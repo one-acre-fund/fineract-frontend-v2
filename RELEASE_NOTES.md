@@ -3,6 +3,7 @@
 ## Version 1.4.13 - Community 1.0.0
     *  Loans & Payments
         * [HQX-280] - Enable the ability to configure loan product down payment qualification in a flexible way to support different country requirements
+        * [HQX-497] - Show offices in a collapsible hierarchy with down payment rules when editing loan product qualification criteria.
     * Organization Units Configurations
         * [HQX-424] - Add configuration to map a warehouse to the lowest level OU in the hierarchy
     * Clients & Groups

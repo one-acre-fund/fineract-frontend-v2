@@ -1,22 +1,86 @@
-<div class="down-payment-view" *ngIf="rows.length > 0; else noConfigurations">
-  <div class="down-payment-view-item" *ngFor="let row of rows">
-    <div class="down-payment-view-name">
-      {{ row.name }}
-      <span class="down-payment-view-type">{{ 'labels.oaf.downPaymentConfigurationType.' + row.type | translate }}</span>
+<ng-container *ngIf="hierarchical; else flatView">
+  <div class="office-tree" *ngIf="rows.length > 0; else noConfigurations">
+    <ng-container *ngTemplateOutlet="offices; context: { $implicit: officeNodes, root: true }"></ng-container>
+    <div *ngFor="let row of unassignedRows; let index = index; trackBy: trackUnassignedRow">
+      <div class="office-row">
+        <button type="button" mat-icon-button
+          [attr.aria-label]="('Toggle Collapse' | translate) + ' ' + row.name"
+          [attr.aria-expanded]="expandedUnassignedRows.has(index)"
+          (click)="toggleExpansion(expandedUnassignedRows, index)">
+          <mat-icon class="mat-icon-rtl-mirror">{{ expandedUnassignedRows.has(index) ? 'expand_more' : 'chevron_right' }}</mat-icon>
+        </button>
+        <span class="office-name">{{ row.name }}</span>
+      </div>
+      <ng-container *ngIf="expandedUnassignedRows.has(index)">
+        <ng-container *ngTemplateOutlet="rules; context: { $implicit: [row] }"></ng-container>
+      </ng-container>
     </div>
-
-    <div class="down-payment-view-offices" *ngIf="row.offices.length > 0">
-      {{ 'labels.heading.downPaymentConfigurationOffices' | translate }}: {{ row.offices.join(', ') }}
-    </div>
-
-    <ul>
-      <li *ngFor="let period of row.periods">
-        <span *ngIf="period.label">{{ period.label }}:&nbsp;</span>
-        {{ period.bands.join('; ') }}
-      </li>
-    </ul>
   </div>
-</div>
+</ng-container>
+
+<ng-template #offices let-nodes let-root="root">
+  <div class="office-node" *ngFor="let node of nodes; trackBy: trackOffice">
+    <ng-container *ngIf="root || node.children.length > 0; else leaf">
+      <div class="office-row">
+        <button type="button" mat-icon-button
+          [attr.aria-label]="('Toggle Collapse' | translate) + ' ' + node.name"
+          [attr.aria-expanded]="expandedOffices.has(node.id)"
+          (click)="toggleExpansion(expandedOffices, node.id)">
+          <mat-icon class="mat-icon-rtl-mirror">{{ expandedOffices.has(node.id) ? 'expand_more' : 'chevron_right' }}</mat-icon>
+        </button>
+        <span class="office-name">{{ node.name }}</span>
+        <span class="office-rules" *ngIf="expandedOffices.has(node.id) && node.displayRules.length">
+          <ng-container *ngTemplateOutlet="rules; context: { $implicit: node.displayRules }"></ng-container>
+        </span>
+      </div>
+      <div class="office-children" *ngIf="expandedOffices.has(node.id)">
+        <ng-container *ngTemplateOutlet="offices; context: { $implicit: node.children, root: false }"></ng-container>
+      </div>
+    </ng-container>
+    <ng-template #leaf>
+      <div class="office-leaf">
+        <span class="office-name">{{ node.name }}</span>
+        <span class="office-rules" *ngIf="node.displayRules.length">
+          <ng-container *ngTemplateOutlet="rules; context: { $implicit: node.displayRules }"></ng-container>
+        </span>
+      </div>
+    </ng-template>
+  </div>
+</ng-template>
+
+<ng-template #rules let-rows>
+  <span class="office-rule" *ngFor="let row of rows" [class.static-rule]="row.type === 'STATIC'">
+    <span class="down-payment-view-name">{{ row.name }}</span>
+    <span class="down-payment-view-type">
+      {{ 'labels.oaf.downPaymentConfigurationType.' + row.type | translate }}
+    </span>
+    <span class="office-period" *ngFor="let period of row.periods">
+      <span *ngIf="period.label">{{ period.label }}: </span>{{ period.bands.join('; ') }}
+    </span>
+  </span>
+</ng-template>
+
+<ng-template #flatView>
+  <div class="down-payment-view" *ngIf="rows.length > 0; else noConfigurations">
+    <div class="down-payment-view-item" *ngFor="let row of rows">
+      <div class="down-payment-view-name">
+        {{ row.name }}
+        <span class="down-payment-view-type">{{ 'labels.oaf.downPaymentConfigurationType.' + row.type | translate }}</span>
+      </div>
+
+      <div class="down-payment-view-offices" *ngIf="row.offices.length > 0">
+        {{ 'labels.heading.downPaymentConfigurationOffices' | translate }}: {{ row.offices.join(', ') }}
+      </div>
+
+      <ul>
+        <li *ngFor="let period of row.periods">
+          <span *ngIf="period.label">{{ period.label }}:&nbsp;</span>
+          {{ period.bands.join('; ') }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</ng-template>
 
 <ng-template #noConfigurations>
   <span>{{ 'labels.oaf.downPaymentNoConfigurations' | translate }}</span>

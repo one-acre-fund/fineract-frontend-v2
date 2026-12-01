@@ -2,7 +2,11 @@
   <div fxLayout="row wrap" fxFlexFill fxLayoutGap="2%" fxLayout.lt-md="column">
     <span fxFlex="38%">{{ 'labels.text.DownPayment' | translate }}</span>
     <div fxFlex="60%">
-      <mifosx-down-payment-configurations-view [configurations]="downPaymentConfigurations">
+      <mifosx-down-payment-configurations-view
+        [configurations]="downPaymentConfigurations"
+        [hierarchical]="officeTree !== undefined"
+        [officeTree]="officeTree"
+      >
       </mifosx-down-payment-configurations-view>
     </div>
   </div>
