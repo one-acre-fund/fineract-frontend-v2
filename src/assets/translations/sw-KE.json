@@ -456,6 +456,8 @@
       "downPaymentMinPrincipalNegative": "The minimum principal cannot be negative",
       "downPaymentAmountNotPositive": "The amount must be greater than 0",
       "downPaymentNoConfigurations": "No down payment configurations",
+      "downPaymentOfficeInheritanceTitle": "Urithi wa ofisi:",
+      "downPaymentOfficeInheritanceNote": "Ofisi zilizo chini ya ofisi kuu hurithi usanidi wake wa malipo ya awali isipokuwa zipewe usanidi tofauti moja kwa moja. Ni usanidi unaotofautiana na wa ofisi kuu pekee unaoonyeshwa.",
       "downPaymentAmount": "Down payment",
       "officeTakenByAnotherConfiguration": "Another configuration of this product already uses this office",
       "minPrincipal": "Minimum principal",

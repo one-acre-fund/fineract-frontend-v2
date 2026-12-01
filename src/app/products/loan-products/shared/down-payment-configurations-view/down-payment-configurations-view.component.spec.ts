@@ -39,6 +39,39 @@ describe('DownPaymentConfigurationsViewComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Country');
     expect(fixture.nativeElement.textContent).toContain('0 +: 10%');
     expect(fixture.nativeElement.querySelector('button')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.office-inheritance-note')).toBeNull();
+  });
+
+  it('renders the preview summary without concatenated offices, retaining names, types and all period bands', () => {
+    component.showOffices = false;
+    component.configurations.push({
+      name: 'Central', type: 'DYNAMIC',
+      offices: [{ officeId: 3, officeName: 'Region' }, { officeId: 4, officeName: 'Site' }],
+      periods: [
+        { fromDate: '2026-09-01', toDate: '2026-09-30',
+          bands: [{ minPrincipal: 1, maxPrincipal: 40000, calculationType: 'PERCENTAGE', amount: 10 },
+            { minPrincipal: 40001, maxPrincipal: null, calculationType: 'FLAT', amount: 15000 }] },
+        { fromDate: '2026-10-01', toDate: '2026-10-31',
+          bands: [{ minPrincipal: 1, maxPrincipal: null, calculationType: 'PERCENTAGE', amount: 11 }] },
+      ],
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.down-payment-view-offices')).toBeNull();
+    const items = fixture.nativeElement.querySelectorAll('.down-payment-view-item');
+    expect(items.length).toBe(2);
+    expect(items[0].querySelector('.down-payment-view-name').textContent).toContain('Default');
+    expect(items[0].querySelector('li').textContent).toContain('0 +: 10%');
+    expect(items[1].querySelector('.down-payment-view-name').textContent).toContain('Central');
+    expect(items[1].querySelector('.down-payment-view-type').textContent).toContain('DYNAMIC');
+    const periods = items[1].querySelectorAll('li');
+    expect(periods.length).toBe(2);
+    expect(periods[0].textContent).toContain('formatted 2026-09-01 - formatted 2026-09-30');
+    expect(periods[0].textContent).toContain('1 - 40000: 10%; 40001 +: 15000');
+    expect(periods[1].textContent).toContain('formatted 2026-10-01 - formatted 2026-10-31');
+    expect(periods[1].textContent).toContain('1 +: 11%');
+    component.showOffices = true;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('.down-payment-view-offices').length).toBe(2);
   });
 
   it('starts collapsed and preserves expansion across live configuration updates', () => {
@@ -208,6 +241,7 @@ describe('DownPaymentConfigurationsViewComponent', () => {
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('labels.oaf.downPaymentNoConfigurations');
       expect(component.officeNodes).toEqual([]);
+      expect(fixture.nativeElement.querySelector('.office-inheritance-note')).toBeNull();
     });
   });
 });

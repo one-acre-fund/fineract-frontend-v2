@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
+import { FlexLayoutModule } from '@angular/flex-layout';
 import { Dates } from 'app/core/utils/dates';
 import { ProductsService } from 'app/products/products.service';
 import { SettingsService } from 'app/settings/settings.service';
@@ -25,7 +26,7 @@ describe('LoanProductQualificationRulesStepComponent', () => {
   beforeEach(async () => {
     router = { url: '/products/loan-products/451/edit' };
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, MatInputModule, MatSelectModule, MatButtonModule, MatIconModule,
+      imports: [ReactiveFormsModule, FlexLayoutModule, MatInputModule, MatSelectModule, MatButtonModule, MatIconModule,
         NoopAnimationsModule, TranslateModule.forRoot()],
       declarations: [LoanProductQualificationRulesStepComponent, DownPaymentConfigurationsViewComponent],
       providers: [
@@ -69,6 +70,30 @@ describe('LoanProductQualificationRulesStepComponent', () => {
     fixture.detectChanges();
     const view = fixture.debugElement.query(By.directive(DownPaymentConfigurationsViewComponent)).componentInstance;
     expect(view.hierarchical).toBe(false);
+    expect(fixture.nativeElement.querySelector('.office-inheritance-note')).toBeNull();
+  });
+
+  it('places the persistent inheritance note under the left-hand label, outside the office tree', () => {
+    component.officeTree = [{ id: 2, name: 'Country', checked: false }];
+    component.downPaymentConfigurations = [{ name: 'Default', type: 'STATIC', offices: [{ officeId: 2 }] }];
+    fixture.detectChanges();
+    const note: HTMLElement = fixture.nativeElement.querySelector('.down-payment-description .office-inheritance-note');
+    expect(note.textContent).toContain('labels.oaf.downPaymentOfficeInheritanceNote');
+    expect(note.querySelector('mat-icon').getAttribute('aria-hidden')).toBe('true');
+    expect(fixture.nativeElement.querySelector('mifosx-down-payment-configurations-view .office-inheritance-note')).toBeNull();
+    const toggle: HTMLButtonElement = fixture.nativeElement.querySelector('.office-row button');
+    [true, false].forEach(() => {
+      toggle.click();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.office-inheritance-note')).toBe(note);
+      expect(getComputedStyle(note).display).not.toBe('none');
+    });
+    component.downPaymentConfigurations = [{ markedForDeletion: true }];
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.office-inheritance-note')).toBeNull();
+    component.downPaymentConfigurations = [];
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.office-inheritance-note')).toBeNull();
   });
 
   it('preserves saved group qualification fields and their submitted values', () => {

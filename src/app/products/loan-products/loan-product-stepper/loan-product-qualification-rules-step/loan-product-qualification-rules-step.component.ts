@@ -40,6 +40,11 @@ export class LoanProductQualificationRulesStepComponent implements OnInit {
     return { qualificationRules:  this.loanProductQualificationRuleForm.value };
   }
 
+  get showOfficeInheritanceNote(): boolean {
+    return this.officeTree !== undefined
+      && (this.downPaymentConfigurations || []).some(configuration => !configuration.markedForDeletion);
+  }
+
   createloanProductClientEligibilityForm() {
     this.loanProductQualificationRuleForm = this.formBuilder.group({
       minimumQualifiedMembers: null,

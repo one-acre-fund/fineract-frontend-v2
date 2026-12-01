@@ -1,19 +1,21 @@
 <ng-container *ngIf="hierarchical; else flatView">
-  <div class="office-tree" *ngIf="rows.length > 0; else noConfigurations">
-    <ng-container *ngTemplateOutlet="offices; context: { $implicit: officeNodes, root: true }"></ng-container>
-    <div *ngFor="let row of unassignedRows; let index = index; trackBy: trackUnassignedRow">
-      <div class="office-row">
-        <button type="button" mat-icon-button
-          [attr.aria-label]="('Toggle Collapse' | translate) + ' ' + row.name"
-          [attr.aria-expanded]="expandedUnassignedRows.has(index)"
-          (click)="toggleExpansion(expandedUnassignedRows, index)">
-          <mat-icon class="mat-icon-rtl-mirror">{{ expandedUnassignedRows.has(index) ? 'expand_more' : 'chevron_right' }}</mat-icon>
-        </button>
-        <span class="office-name">{{ row.name }}</span>
+  <div *ngIf="rows.length > 0; else noConfigurations">
+    <div class="office-tree">
+      <ng-container *ngTemplateOutlet="offices; context: { $implicit: officeNodes, root: true }"></ng-container>
+      <div *ngFor="let row of unassignedRows; let index = index; trackBy: trackUnassignedRow">
+        <div class="office-row">
+          <button type="button" mat-icon-button
+            [attr.aria-label]="('Toggle Collapse' | translate) + ' ' + row.name"
+            [attr.aria-expanded]="expandedUnassignedRows.has(index)"
+            (click)="toggleExpansion(expandedUnassignedRows, index)">
+            <mat-icon class="mat-icon-rtl-mirror">{{ expandedUnassignedRows.has(index) ? 'expand_more' : 'chevron_right' }}</mat-icon>
+          </button>
+          <span class="office-name">{{ row.name }}</span>
+        </div>
+        <ng-container *ngIf="expandedUnassignedRows.has(index)">
+          <ng-container *ngTemplateOutlet="rules; context: { $implicit: [row] }"></ng-container>
+        </ng-container>
       </div>
-      <ng-container *ngIf="expandedUnassignedRows.has(index)">
-        <ng-container *ngTemplateOutlet="rules; context: { $implicit: [row] }"></ng-container>
-      </ng-container>
     </div>
   </div>
 </ng-container>
@@ -68,7 +70,7 @@
         <span class="down-payment-view-type">{{ 'labels.oaf.downPaymentConfigurationType.' + row.type | translate }}</span>
       </div>
 
-      <div class="down-payment-view-offices" *ngIf="row.offices.length > 0">
+      <div class="down-payment-view-offices" *ngIf="showOffices && row.offices.length > 0">
         {{ 'labels.heading.downPaymentConfigurationOffices' | translate }}: {{ row.offices.join(', ') }}
       </div>
 

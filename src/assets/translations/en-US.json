@@ -466,6 +466,8 @@
         "DYNAMIC": "Dynamic By Date Range"
       },
       "downPaymentNoConfigurations": "No down payment configurations",
+      "downPaymentOfficeInheritanceTitle": "Office inheritance:",
+      "downPaymentOfficeInheritanceNote": "Child offices inherit their parent's downpayment configuration unless a different configuration is assigned directly to them. Only configurations that differ from the parent's are shown.",
       "downPaymentAmount": "Down payment",
       "addDateRange": "Add Date Range"
     },

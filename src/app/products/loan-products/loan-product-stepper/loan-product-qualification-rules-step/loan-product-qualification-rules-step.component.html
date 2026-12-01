@@ -1,6 +1,15 @@
 <form [formGroup]="loanProductQualificationRuleForm">
   <div fxLayout="row wrap" fxFlexFill fxLayoutGap="2%" fxLayout.lt-md="column">
-    <span fxFlex="38%">{{ 'labels.text.DownPayment' | translate }}</span>
+    <div fxFlex="38%" class="down-payment-description">
+      <span>{{ 'labels.text.DownPayment' | translate }}</span>
+      <aside class="office-inheritance-note" *ngIf="showOfficeInheritanceNote">
+        <mat-icon class="office-inheritance-icon" color="primary" aria-hidden="true">info</mat-icon>
+        <p>
+          <strong>{{ 'labels.oaf.downPaymentOfficeInheritanceTitle' | translate }}</strong>
+          {{ 'labels.oaf.downPaymentOfficeInheritanceNote' | translate }}
+        </p>
+      </aside>
+    </div>
     <div fxFlex="60%">
       <mifosx-down-payment-configurations-view
         [configurations]="downPaymentConfigurations"

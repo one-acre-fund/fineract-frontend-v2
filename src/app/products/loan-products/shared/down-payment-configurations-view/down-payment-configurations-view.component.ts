@@ -32,6 +32,7 @@ export class DownPaymentConfigurationsViewComponent {
   /** Configurations as the loan product API returns them, or as the down payment step summarises what was entered */
   @Input() configurations: any[];
   @Input() hierarchical = false;
+  @Input() showOffices = true;
   @Input() officeTree: OfficeTreeNode[] = [];
   expandedOffices = new Set<number>();
   expandedUnassignedRows = new Set<number>();
