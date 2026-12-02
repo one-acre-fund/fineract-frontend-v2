@@ -17,3 +17,8 @@ commonconfig:
 image:
   tag: 1.4.13.2026.11.24.1014
 replicaCount: 2
+
+# EXPERIMENT 2026-12 (UAT BestEffort): no requests/limits, VPA Off
+# (oaf-gitops-repo services/vpa/objects/uat). Before: chart default limits
+# 100m / 100Mi (nginx serving the static UI).
+resources: null
