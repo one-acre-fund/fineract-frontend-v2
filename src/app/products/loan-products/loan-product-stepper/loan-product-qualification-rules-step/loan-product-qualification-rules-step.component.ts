@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProductsService } from 'app/products/products.service';
+import { OfficeTreeNode } from 'app/shared/office-tree-view/office-tree-node';
 
 @Component({
   selector: 'mifosx-loan-product-qualification-rules-step',
@@ -15,6 +16,7 @@ export class LoanProductQualificationRulesStepComponent implements OnInit {
   repaymentFrequencyTypeOptions: any;
   /** Shown read only here, as the down payment step holds them: its live summary, not the saved product's */
   @Input() downPaymentConfigurations: any[] = [];
+  @Input() officeTree: OfficeTreeNode[];
 
   loanProductQualificationRuleForm: UntypedFormGroup;
 
@@ -36,6 +38,11 @@ export class LoanProductQualificationRulesStepComponent implements OnInit {
 
   get loanProductQualificationRule() {
     return { qualificationRules:  this.loanProductQualificationRuleForm.value };
+  }
+
+  get showOfficeInheritanceNote(): boolean {
+    return this.officeTree !== undefined
+      && (this.downPaymentConfigurations || []).some(configuration => !configuration.markedForDeletion);
   }
 
   createloanProductClientEligibilityForm() {

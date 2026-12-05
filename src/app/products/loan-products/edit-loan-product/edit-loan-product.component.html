@@ -76,6 +76,7 @@
         <mifosx-loan-product-qualification-rules-step
           [loanProductsTemplate]="loanProductAndTemplate"
           [downPaymentConfigurations]="loanProductDownPaymentStep?.summary"
+          [officeTree]="loanProductDownPaymentStep?.store.officeTree || []"
         ></mifosx-loan-product-qualification-rules-step>
       </mat-step>
 

@@ -404,7 +404,11 @@
   <div fxFlexFill *ngIf="downPaymentConfigurations?.length > 0">
     {{ 'labels.heading.downPaymentConfigurations' | translate }}
     <mat-divider fxFlexFill></mat-divider>
-    <mifosx-down-payment-configurations-view class="client" [configurations]="downPaymentConfigurations">
+    <mifosx-down-payment-configurations-view
+      class="client"
+      [configurations]="downPaymentConfigurations"
+      [showOffices]="false"
+    >
     </mifosx-down-payment-configurations-view>
   </div>
 

@@ -16,3 +16,55 @@ ul {
   margin: 0.25rem 0;
   padding-left: 1.25rem;
 }
+
+.office-tree {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.office-node {
+  margin: 0.25rem 0;
+}
+
+.office-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.office-row button {
+  flex-shrink: 0;
+}
+
+.office-children {
+  margin-left: 1rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid #ddd;
+}
+
+.office-leaf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 0.35rem 0;
+}
+
+.office-name {
+  margin-right: 0.75rem;
+}
+
+.office-rules {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+}
+
+.office-rule,
+.office-period {
+  display: block;
+}
+
+.static-rule .office-period {
+  display: inline;
+  margin-left: 0.25rem;
+}
