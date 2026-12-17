@@ -5,6 +5,7 @@ import { OUHierarchy } from "app/hierarchy-generator";
 import { MatDialog } from "@angular/material/dialog";
 import { DeleteDialogComponent } from "app/shared/delete-dialog/delete-dialog.component";
 import { ProductsService } from "app/products/products.service";
+import DataFlattner from "app/core/utils/data-flattner";
 
 @Component({
   selector: "mifosx-view-loan-product",
@@ -26,6 +27,7 @@ export class ViewLoanProductComponent implements OnInit {
   paymentFundSourceDisplayedColumns: string[] = ["paymentTypeId", "fundSourceAccountId"];
   feesPenaltyIncomeDisplayedColumns: string[] = ["chargeId", "incomeAccountId"];
   isQualificationRulesPresent: boolean = false;
+  downPaymentOfficeTree: any[];
 
   constructor(
     private productService: ProductsService,
@@ -42,6 +44,7 @@ export class ViewLoanProductComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.loadDownPaymentOfficeTree();
     this.loanProduct.allowAttributeConfiguration = Object.values(this.loanProduct.allowAttributeOverrides).some(
       (attribute: boolean) => attribute
     );
@@ -89,6 +92,26 @@ export class ViewLoanProductComponent implements OnInit {
         }
       });
     }
+  }
+
+  private loadDownPaymentOfficeTree(): void {
+    if (!this.loanProduct?.countryId || !this.loanProduct?.downPaymentConfigurations?.length) {
+      return;
+    }
+    this.organizationService.searchCountryById(this.loanProduct.countryId, false).subscribe(
+      (offices: any[]) => {
+        const nodes = (offices || [])
+          .filter((office: any) => office.status === true)
+          .map((office: any) => ({
+            name: office.name,
+            id: office.id,
+            parentId: office.parentId,
+            checked: false,
+          }));
+        this.downPaymentOfficeTree = DataFlattner.flatToHierarchy(nodes);
+      },
+      () => this.downPaymentOfficeTree = []
+    );
   }
 
   deleteLoanProduct = () => {
