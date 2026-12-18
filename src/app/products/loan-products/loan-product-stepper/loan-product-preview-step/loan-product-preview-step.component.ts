@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { OrganizationService } from 'app/organization/organization.service';
 import { ProductsService } from 'app/products/products.service';
 import { OUHierarchy } from 'app/hierarchy-generator';
+import { OfficeTreeNode } from 'app/shared/office-tree-view/office-tree-node';
 
 @Component({
   selector: 'mifosx-loan-product-preview-step',
@@ -15,6 +16,7 @@ export class LoanProductPreviewStepComponent implements OnInit {
   @Input() loanProduct: any;
   /** The down payment configurations as entered on the down payment step */
   @Input() downPaymentConfigurations: any[];
+  @Input() downPaymentOfficeTree: OfficeTreeNode[];
   /** Named for what it asks of the page that holds it, as an output may not take a DOM event's name */
   @Output() submitProduct = new EventEmitter();
 

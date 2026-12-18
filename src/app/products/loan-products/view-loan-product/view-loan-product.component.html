@@ -409,10 +409,21 @@
         <div fxFlexFill *ngIf="loanProduct.downPaymentConfigurations?.length > 0">
           {{ 'labels.heading.downPaymentConfigurations' | translate }}
           <mat-divider [inset]="true"></mat-divider>
-          <mifosx-down-payment-configurations-view
-            class="client"
-            [configurations]="loanProduct.downPaymentConfigurations"
-          ></mifosx-down-payment-configurations-view>
+          <div class="down-payment-layout">
+            <aside class="office-inheritance-note">
+              <mat-icon class="office-inheritance-icon" color="primary" aria-hidden="true">info</mat-icon>
+              <p>
+                <strong>{{ 'labels.oaf.downPaymentOfficeInheritanceTitle' | translate }}</strong>
+                {{ 'labels.oaf.downPaymentOfficeInheritanceNote' | translate }}
+              </p>
+            </aside>
+            <mifosx-down-payment-configurations-view
+              class="down-payment-hierarchy"
+              [configurations]="loanProduct.downPaymentConfigurations"
+              [hierarchical]="true"
+              [officeTree]="downPaymentOfficeTree"
+            ></mifosx-down-payment-configurations-view>
+          </div>
         </div>
 
         <div fxFlexFill *ngIf="isQualificationRulesPresent">

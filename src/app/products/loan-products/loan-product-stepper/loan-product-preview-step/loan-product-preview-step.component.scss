@@ -34,3 +34,48 @@ mat-divider {
   line-height: 28px !important;
   width: 100% !important;
 }
+
+.down-payment-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+}
+
+.down-payment-layout > .down-payment-hierarchy {
+  flex: 2 1 60%;
+  min-width: 0;
+}
+
+.office-inheritance-note {
+  display: flex;
+  flex: 1 1 38%;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.office-inheritance-icon {
+  flex-shrink: 0;
+}
+
+.office-inheritance-note p {
+  margin: 0;
+}
+
+@media (max-width: 599px) {
+  .down-payment-layout {
+    flex-direction: column;
+  }
+
+  .down-payment-layout > .down-payment-hierarchy,
+  .office-inheritance-note {
+    box-sizing: border-box;
+    flex: 0 1 auto;
+    width: 100%;
+  }
+}
